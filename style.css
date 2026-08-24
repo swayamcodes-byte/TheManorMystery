@@ -1,0 +1,1296 @@
+/* ============================================================================
+ * THE MANOR MYSTERY — 1920s NOIR & ART DECO STYLESHEET
+ * ============================================================================
+ * Aesthetic: 1920s Speakeasy, Agatha Christie Noir, Art Deco Brass & Parchment
+ * Fully responsive for desktop, tablet, and mobile browsers.
+ * ============================================================================ */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap');
+
+:root {
+  /* Vintage 1920s Palette */
+  --bg-noir: #12100e;
+  --bg-dark-wood: #1d1712;
+  --bg-parchment: #f4ecda;
+  --bg-parchment-dark: #e5d8bf;
+  --bg-parchment-card: #faf6ec;
+  
+  --gold-primary: #d4af37;
+  --gold-antique: #c59b27;
+  --gold-dark: #8c6d1f;
+  --gold-glow: rgba(212, 175, 55, 0.45);
+  
+  --burgundy-accent: #6e1823;
+  --burgundy-dark: #4a0d15;
+  --burgundy-light: #942938;
+  
+  --ink-black: #1a1715;
+  --ink-faded: #4a443e;
+  --ink-muted: #736b63;
+  
+  --border-brass: 1px solid rgba(212, 175, 55, 0.4);
+  --border-gold-ornate: 2px solid #d4af37;
+  --shadow-vintage: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.3);
+  
+  --font-title: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-typewriter: 'Special Elite', monospace;
+}
+
+/* Reset & Global Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-noir);
+  background-image: 
+    radial-gradient(circle at center, rgba(35, 27, 20, 0.8) 0%, rgba(10, 8, 7, 0.98) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px);
+  color: var(--ink-black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Vignette Shadow Overlay & Gaslight Atmosphere */
+.vignette-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.85) 100%);
+  z-index: 990;
+}
+
+.candle-glow {
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255, 180, 50, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: candleFlicker 4s infinite alternate ease-in-out;
+  z-index: 991;
+}
+
+@keyframes candleFlicker {
+  0% { opacity: 0.7; transform: scale(0.95) translate(0, 0); }
+  25% { opacity: 0.9; transform: scale(1.05) translate(2px, -3px); }
+  50% { opacity: 0.6; transform: scale(0.92) translate(-1px, 2px); }
+  75% { opacity: 1.0; transform: scale(1.08) translate(3px, 1px); }
+  100% { opacity: 0.8; transform: scale(0.98) translate(-2px, -1px); }
+}
+
+/* Art Deco Typography & Embellishments */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.art-deco-title {
+  font-family: var(--font-title);
+  color: var(--gold-primary);
+  text-shadow: 0 0 12px var(--gold-glow), 2px 2px 4px #000;
+  letter-spacing: 2px;
+}
+
+.deco-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0;
+  gap: 12px;
+}
+
+.deco-divider::before,
+.deco-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+}
+
+.deco-divider-diamond {
+  width: 8px;
+  height: 8px;
+  background-color: var(--gold-primary);
+  transform: rotate(45deg);
+  box-shadow: 0 0 6px var(--gold-primary);
+}
+
+/* --------------------------------------------------------------------------
+ * BUTTONS & CONTROLS (Brass & Wax Seal Styling)
+ * -------------------------------------------------------------------------- */
+button, select {
+  font-family: var(--font-heading);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-brass {
+  background: linear-gradient(180deg, #d4af37 0%, #a67c1e 100%);
+  color: #12100e;
+  border: 1px solid #ffd875;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-brass:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fae078 0%, #c59b27 100%);
+  box-shadow: 0 0 12px var(--gold-glow);
+  transform: translateY(-1px);
+}
+
+.btn-brass:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-brass:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(80%);
+}
+
+.btn-burgundy {
+  background: linear-gradient(180deg, var(--burgundy-light) 0%, var(--burgundy-dark) 100%);
+  color: #faeed7;
+  border: 1px solid #c74b5c;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-burgundy:hover:not(:disabled) {
+  background: linear-gradient(180deg, #b03244 0%, var(--burgundy-accent) 100%);
+  box-shadow: 0 0 14px rgba(176, 50, 68, 0.6);
+  transform: translateY(-1px);
+}
+
+.btn-icon-brass {
+  background: rgba(29, 23, 18, 0.85);
+  border: var(--border-brass);
+  color: var(--gold-primary);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-icon-brass:hover:not(:disabled) {
+  background: rgba(45, 36, 28, 0.95);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+/* --------------------------------------------------------------------------
+ * START SCREEN (Vintage 1920s Novel Title Layout)
+ * -------------------------------------------------------------------------- */
+#start-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, rgba(30, 23, 17, 0.96) 0%, rgba(10, 8, 7, 0.99) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.start-book-cover {
+  max-width: 680px;
+  width: 100%;
+  background: var(--bg-parchment);
+  background-image: 
+    radial-gradient(circle, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(135deg, #f7f1e1 0%, #e6d7bb 100%);
+  border: 3px solid var(--gold-antique);
+  outline: 8px solid #231b14;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(140, 109, 31, 0.2);
+  border-radius: 8px;
+  padding: 35px 30px;
+  text-align: center;
+  position: relative;
+}
+
+.art-deco-frame-corners {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  pointer-events: none;
+}
+
+.art-deco-frame-corners::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 16px;
+  height: 16px;
+  border-top: 3px solid var(--gold-primary);
+  border-left: 3px solid var(--gold-primary);
+}
+
+.art-deco-frame-corners::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 3px solid var(--gold-primary);
+  border-right: 3px solid var(--gold-primary);
+}
+
+.start-title {
+  font-size: 32px;
+  color: var(--burgundy-dark);
+  text-shadow: 1px 1px 0px rgba(212, 175, 55, 0.4);
+  margin-bottom: 4px;
+}
+
+.start-subtitle {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--gold-dark);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.start-briefing {
+  font-size: 14px;
+  color: var(--ink-black);
+  margin: 18px auto;
+  text-align: justify;
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 14px 18px;
+  border-left: 3px solid var(--burgundy-accent);
+  border-radius: 4px;
+}
+
+.dsa-badge-ribbon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.dsa-pill {
+  background: rgba(29, 23, 18, 0.08);
+  border: 1px dashed var(--gold-dark);
+  color: var(--burgundy-dark);
+  font-family: var(--font-typewriter);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.difficulty-selection-box {
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.difficulty-selection-box label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--ink-black);
+  font-weight: 700;
+}
+
+.vintage-select {
+  background: #fff;
+  border: 1px solid var(--gold-antique);
+  color: var(--ink-black);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* --------------------------------------------------------------------------
+ * MAIN GAME LAYOUT (Desktop 3-Column / Grid Architecture)
+ * -------------------------------------------------------------------------- */
+#main-game-screen {
+  display: none; /* activated via JS */
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  width: 100vw;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px 15px 15px;
+  gap: 12px;
+}
+
+/* Top Navigation Bar */
+.game-top-bar {
+  background: linear-gradient(180deg, #241c15 0%, #15110d 100%);
+  border: var(--border-brass);
+  border-radius: 6px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.manor-logo-text {
+  font-size: 18px;
+  color: var(--gold-primary);
+  letter-spacing: 1px;
+}
+
+.top-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Pocket Watch & Gauge Counters */
+.pocket-watch-gauge {
+  background: radial-gradient(circle at 35% 35%, #faf5e6 0%, #dbc89f 100%);
+  border: 3px solid var(--gold-primary);
+  outline: 2px solid #3d2f1f;
+  border-radius: 20px;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1a1510;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 0 6px rgba(140, 109, 31, 0.4);
+}
+
+.watch-icon {
+  font-size: 15px;
+}
+
+.gauge-val {
+  font-family: var(--font-typewriter);
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--burgundy-dark);
+}
+
+.danger-gauge {
+  border-color: #e63946 !important;
+  animation: pulseWatch 1.2s infinite alternate;
+}
+
+@keyframes pulseWatch {
+  0% { transform: scale(1); box-shadow: 0 0 6px rgba(230, 57, 70, 0.4); }
+  100% { transform: scale(1.05); box-shadow: 0 0 14px rgba(230, 57, 70, 0.8); }
+}
+
+.timer-urgent {
+  color: #d62828 !important;
+  font-weight: 900;
+  animation: pulseWatch 0.8s infinite alternate;
+}
+
+/* Notification Toast */
+#notification-banner {
+  position: fixed;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-30px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  max-width: 90%;
+  width: 550px;
+}
+
+#notification-banner.toast-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.notification-toast {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  font-family: var(--font-heading);
+}
+
+.toast-info {
+  background: #241c15;
+  border: 1px solid var(--gold-antique);
+  color: #f7eed7;
+}
+
+.toast-success {
+  background: #14281d;
+  border: 1px solid #48cae4;
+  color: #e0fbfc;
+}
+
+.toast-warning {
+  background: #3b2c15;
+  border: 1px solid #f4a261;
+  color: #faedcd;
+}
+
+.toast-danger {
+  background: #3d0c11;
+  border: 1px solid #e63946;
+  color: #ffccd5;
+}
+
+.toast-gold {
+  background: linear-gradient(135deg, #2a2012 0%, #17120a 100%);
+  border: 2px solid var(--gold-primary);
+  color: var(--gold-primary);
+  box-shadow: 0 0 18px var(--gold-glow);
+}
+
+/* --------------------------------------------------------------------------
+ * GAMEPLAY WORKSPACE (Blueprint, Investigation, Case File)
+ * -------------------------------------------------------------------------- */
+.game-workspace-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+/* Common Vintage Panel Container */
+.manor-panel {
+  background: var(--bg-parchment);
+  background-image: linear-gradient(145deg, #f6f0df 0%, #e6d8be 100%);
+  border: 2px solid var(--gold-dark);
+  outline: 4px solid #201811;
+  border-radius: 6px;
+  box-shadow: var(--shadow-vintage);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.panel-header-deco {
+  background: linear-gradient(180deg, #2a2016 0%, #1a130e 100%);
+  border-bottom: 2px solid var(--gold-antique);
+  color: var(--gold-primary);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-header-deco h3 {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+/* --------------------------------------------------------------------------
+ * PANEL 1: BLUEPRINT MAP (GRAPH VISUALIZATION)
+ * -------------------------------------------------------------------------- */
+.blueprint-container {
+  flex: 1;
+  position: relative;
+  background: #171412;
+  background-image: 
+    radial-gradient(circle at center, #241d17 0%, #120e0b 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#blueprint-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  display: block;
+}
+
+/* SVG Blueprint Styles */
+.blueprint-edge {
+  stroke: rgba(212, 175, 55, 0.35);
+  stroke-width: 2.5;
+  stroke-dasharray: 4, 4;
+}
+
+.edge-hint-active {
+  stroke: #ffcc00 !important;
+  stroke-width: 4 !important;
+  stroke-dasharray: none !important;
+  filter: drop-shadow(0 0 6px #ffcc00);
+  animation: pulseEdge 1s infinite alternate;
+}
+
+@keyframes pulseEdge {
+  0% { stroke: #e6b800; stroke-width: 3.5; }
+  100% { stroke: #ffffff; stroke-width: 5; }
+}
+
+.blueprint-node .node-circle {
+  fill: #221a13;
+  stroke: var(--gold-antique);
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.blueprint-node:hover .node-circle {
+  fill: #3a2e22;
+  stroke: #ffd700;
+  transform: scale(1.08);
+  transform-origin: center;
+}
+
+.node-adjacent .node-circle {
+  stroke: #e6b800;
+  stroke-width: 2.5;
+  stroke-dasharray: 3, 3;
+  fill: #2c2116;
+}
+
+.node-current .node-circle {
+  fill: var(--burgundy-accent) !important;
+  stroke: var(--gold-primary) !important;
+  stroke-width: 3 !important;
+}
+
+.node-locked .node-circle {
+  stroke: #665243 !important;
+  fill: #15120f !important;
+  opacity: 0.7;
+}
+
+.node-hint .node-circle {
+  stroke: #00f0ff !important;
+  filter: drop-shadow(0 0 8px #00f0ff);
+  animation: hintNodePulse 0.9s infinite alternate;
+}
+
+@keyframes hintNodePulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+
+.node-icon {
+  font-size: 15px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.node-label {
+  fill: #faeed7;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.node-clue-badge {
+  fill: #ffb703;
+  stroke: #000;
+  stroke-width: 1;
+}
+
+.blueprint-footer-legend {
+  background: rgba(18, 14, 11, 0.95);
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #bfb29e;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+ * PANEL 2: ROOM INVESTIGATION DISPLAY
+ * -------------------------------------------------------------------------- */
+.investigation-container {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.room-hero-card {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 6px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.room-hero-card h2 {
+  color: var(--burgundy-dark);
+  font-size: 20px;
+}
+
+.era-subtitle {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  color: var(--gold-dark);
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.room-lore {
+  font-size: 14px;
+  color: var(--ink-black);
+  line-height: 1.6;
+}
+
+/* Doorway Navigation Chips */
+.doors-navigation-section h4 {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.doors-chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-door-chip {
+  background: #fff;
+  border: 1px solid var(--gold-dark);
+  color: var(--ink-black);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-door-chip:hover {
+  background: var(--gold-primary);
+  color: #12100e;
+  border-color: #ffd700;
+  transform: translateY(-1px);
+}
+
+.btn-door-chip.chip-locked {
+  opacity: 0.7;
+  border-style: dashed;
+}
+
+/* Clue & Suspect Interactive Cards */
+.vintage-investigation-card {
+  background: var(--bg-parchment-card);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-left: 4px solid var(--burgundy-accent);
+  border-radius: 4px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.vintage-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+  padding-bottom: 4px;
+}
+
+.vintage-card-header h4 {
+  font-size: 14px;
+  color: var(--burgundy-dark);
+}
+
+.clue-tag, .suspect-tag {
+  font-family: var(--font-typewriter);
+  font-size: 10px;
+  background: rgba(110, 24, 35, 0.1);
+  color: var(--burgundy-accent);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.clue-desc {
+  font-size: 13.5px;
+  color: var(--ink-black);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.key-badge {
+  background: #fdf0d5;
+  border: 1px solid var(--gold-primary);
+  color: #7f4f24;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.suspect-quote {
+  font-style: italic;
+  color: #382c23;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  border-left: 2px solid var(--gold-antique);
+  padding-left: 8px;
+}
+
+.alibi-box {
+  background: rgba(0, 0, 0, 0.04);
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.contradiction-banner {
+  background: #ffe3e3;
+  border: 1px solid #e63946;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  color: #721c24;
+  font-size: 12.5px;
+  animation: pulseWatch 2s infinite alternate;
+}
+
+.alibi-status-ok {
+  font-family: var(--font-typewriter);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+ * PANEL 3: CASE FILE DOSSIER (MANILA FOLDER STYLE)
+ * -------------------------------------------------------------------------- */
+.dossier-tab-bar {
+  display: flex;
+  background: #1c150f;
+  border-bottom: 2px solid var(--gold-antique);
+  overflow-x: auto;
+}
+
+.dossier-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #bfa980;
+  padding: 8px 10px;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.dossier-tab-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold-primary);
+}
+
+.dossier-tab-btn.active-tab {
+  background: var(--bg-parchment);
+  color: var(--burgundy-dark);
+  font-weight: 700;
+  border-bottom: 2px solid var(--bg-parchment);
+}
+
+.dossier-tab-content {
+  display: none;
+  padding: 14px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.dossier-tab-content.tab-active {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Evidence List Cards */
+.dossier-clue-item {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.clue-icon-frame {
+  font-size: 24px;
+  background: #f7eed7;
+  border: 1px solid var(--gold-antique);
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.clue-details h5 {
+  font-size: 13px;
+  color: var(--burgundy-dark);
+}
+
+.clue-location {
+  font-family: var(--font-typewriter);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.clue-details p {
+  font-size: 12px;
+  color: var(--ink-black);
+  margin-top: 4px;
+}
+
+.badge-debunked {
+  display: inline-block;
+  background: #e63946;
+  color: #fff;
+  font-family: var(--font-typewriter);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+/* Suspect Dossier Cards */
+.dossier-suspect-item {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.suspect-compromised {
+  border: 2px solid #e63946 !important;
+  background: #fff5f5 !important;
+}
+
+.suspect-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.suspect-avatar {
+  font-size: 22px;
+}
+
+.suspect-head h5 {
+  font-size: 13px;
+  color: var(--burgundy-dark);
+}
+
+.suspect-role {
+  font-size: 11px;
+  color: var(--gold-dark);
+  font-family: var(--font-heading);
+}
+
+.badge-liar {
+  margin-left: auto;
+  background: #e63946;
+  color: #fff;
+  font-family: var(--font-typewriter);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.badge-questioned {
+  margin-left: auto;
+  background: #2a9d8f;
+  color: #fff;
+  font-family: var(--font-typewriter);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.badge-unmet {
+  margin-left: auto;
+  background: #6c757d;
+  color: #fff;
+  font-family: var(--font-typewriter);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.suspect-portrait {
+  font-size: 12px;
+  color: var(--ink-faded);
+  font-style: italic;
+  margin-bottom: 6px;
+}
+
+.suspect-alibi-dossier {
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+.dossier-contradiction-box {
+  background: #ffe3e3;
+  border: 1px dashed #e63946;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #721c24;
+}
+
+/* --------------------------------------------------------------------------
+ * DSA VIVA LIVE INSPECTOR TAB
+ * -------------------------------------------------------------------------- */
+.dsa-inspector-box {
+  background: #15120e;
+  border: 1px solid var(--gold-antique);
+  border-radius: 4px;
+  padding: 10px;
+  color: #e5d8bf;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11.5px;
+}
+
+.dsa-inspector-box h5 {
+  color: var(--gold-primary);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+  padding-bottom: 2px;
+}
+
+.dsa-row {
+  padding: 2px 4px;
+  display: flex;
+  gap: 6px;
+}
+
+.dsa-active-row {
+  background: rgba(212, 175, 55, 0.2);
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.dsa-key {
+  color: #f4a261;
+}
+
+.dsa-val {
+  color: #2a9d8f;
+}
+
+.dsa-stack-frame {
+  background: #231b14;
+  border-left: 3px solid var(--gold-antique);
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dsa-stack-top {
+  border-left-color: #e63946 !important;
+  background: #361a1d !important;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.dsa-stack-empty {
+  font-style: italic;
+  color: #776e65;
+  padding: 4px;
+}
+
+.dsa-map-card {
+  background: #1c150f;
+  padding: 4px 6px;
+  margin-bottom: 4px;
+  border-radius: 2px;
+  font-size: 11px;
+}
+
+/* --------------------------------------------------------------------------
+ * MODALS (Accusation Jury & Morning Tribune Newspaper Finale)
+ * -------------------------------------------------------------------------- */
+.vintage-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(8, 6, 5, 0.88);
+  display: none; /* activated via flex in JS */
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1010;
+  backdrop-filter: blur(3px);
+}
+
+.vintage-modal-card {
+  max-width: 620px;
+  width: 100%;
+  background: var(--bg-parchment);
+  background-image: linear-gradient(135deg, #faf5e6 0%, #ebdcc2 100%);
+  border: 3px solid var(--gold-antique);
+  outline: 6px solid #1f1710;
+  border-radius: 6px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+  position: relative;
+}
+
+.modal-header-deco {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.modal-header-deco h2 {
+  font-size: 22px;
+  color: var(--burgundy-dark);
+}
+
+.accusation-form-group {
+  margin-bottom: 14px;
+}
+
+.accusation-form-group label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-black);
+  margin-bottom: 4px;
+}
+
+.accusation-form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--gold-antique);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.modal-btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Morning Tribune Newspaper Finish Layout */
+.newspaper-headline-box {
+  background: #fdfaf0;
+  border: 2px solid #1a1715;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.newspaper-masthead {
+  font-family: var(--font-title);
+  font-size: 24px;
+  color: #1a1715;
+  border-bottom: 2px solid #1a1715;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.newspaper-date-row {
+  font-family: var(--font-typewriter);
+  font-size: 11px;
+  color: #4a443e;
+  border-bottom: 1px solid #1a1715;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.newspaper-main-title {
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: var(--burgundy-dark);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.newspaper-body-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #1a1715;
+  line-height: 1.7;
+  text-align: justify;
+  white-space: pre-line;
+}
+
+.newspaper-stamp {
+  position: absolute;
+  top: 40px;
+  right: 20px;
+  font-family: var(--font-typewriter);
+  font-size: 22px;
+  font-weight: 900;
+  padding: 4px 14px;
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.stamp-victory {
+  color: #1b5e20;
+  border: 4px solid #1b5e20;
+}
+
+.stamp-defeat {
+  color: #b71c1c;
+  border: 4px solid #b71c1c;
+}
+
+.game-stats-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.stat-pill {
+  background: #ede3cb;
+  border: 1px solid var(--gold-antique);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-family: var(--font-heading);
+}
+
+/* --------------------------------------------------------------------------
+ * RESPONSIVENESS & MOBILE ADAPTATION
+ * -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .game-workspace-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .manor-panel:nth-child(3) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  #main-game-screen {
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+  }
+
+  .game-top-bar {
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .game-workspace-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #blueprint-svg {
+    min-height: 380px;
+  }
+
+  .start-title {
+    font-size: 24px;
+  }
+
+  .newspaper-main-title {
+    font-size: 20px;
+  }
+}

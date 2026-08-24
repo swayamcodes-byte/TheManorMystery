@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Manor Mystery — 1920s Noir Detective Game</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Vintage Atmospheric Overlays -->
+  <div class="vignette-overlay"></div>
+  <div class="candle-glow"></div>
+
+  <!-- Notification Toast Banner -->
+  <div id="notification-banner" class="notification-toast toast-info"></div>
+
+  <!-- ======================================================================
+       1. START SCREEN / INTRODUCTORY DOSSIER
+       ====================================================================== -->
+  <section id="start-screen">
+    <div class="start-book-cover">
+      <div class="art-deco-frame-corners"></div>
+      
+      <div class="start-subtitle">Scotland Yard Confidential Dossier</div>
+      <h1 class="start-title art-deco-title">The Manor Mystery</h1>
+      <div class="deco-divider">
+        <div class="deco-divider-diamond"></div>
+      </div>
+      <p style="font-style: italic; color: var(--gold-dark); font-size: 13px; margin-bottom: 8px;">
+        Murder at Blackwood Manor — November 14, 1924
+      </p>
+
+      <div class="start-briefing">
+        <strong>CONFIDENTIAL BRIEFING:</strong><br>
+        During an opulent masquerade soirée, the eccentric steel magnate <em>Lord Reginald Sterling</em> was found dead inside his private study. The storm outside has sealed all exits. As Chief Inspector, you must navigate the Manor’s connected chambers, uncover hidden keys and damning physical evidence, question five duplicitous suspects, and catch the killer before time or your moves run out!
+      </div>
+
+      <!-- DSA Viva Concepts Ribbon -->
+      <div class="dsa-badge-ribbon">
+        <span class="dsa-pill">⚡ Graph (Adjacency List)</span>
+        <span class="dsa-pill">🔍 BFS Shortest Path Hint</span>
+        <span class="dsa-pill">⏳ Stack (LIFO Undo)</span>
+        <span class="dsa-pill">📑 Hash Map Contradiction Engine</span>
+      </div>
+
+      <!-- Difficulty Selector -->
+      <div class="difficulty-selection-box">
+        <label for="select-difficulty">Select Investigation Difficulty:</label>
+        <select id="select-difficulty" class="vintage-select">
+          <option value="easy">Gentleman Sleuth (Easy: 35 Moves, No Timer)</option>
+          <option value="medium" selected>Scotland Yard Detective (Medium: 25 Moves)</option>
+          <option value="hard">Noir Hardboiled (Hard: 18 Moves + 3 Min Timer)</option>
+        </select>
+      </div>
+
+      <button id="btn-start-game" class="btn-burgundy" style="margin-top: 10px; font-size: 15px;">
+        🍷 Enter Blackwood Manor
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. MAIN GAME SCREEN
+       ====================================================================== -->
+  <main id="main-game-screen">
+    
+    <!-- Top Navigation & Status Gauge Bar -->
+    <header class="game-top-bar">
+      <div class="brand-section">
+        <span style="font-size: 20px;">🕵️‍♂️</span>
+        <div>
+          <h2 class="manor-logo-text art-deco-title">Blackwood Manor</h2>
+          <small style="color: #c59b27; font-size: 11px; font-family: var(--font-typewriter);">Case #1924-ST-88</small>
+        </div>
+      </div>
+
+      <div class="top-bar-controls">
+        <!-- Pocket Watch Moves Counter -->
+        <div class="pocket-watch-gauge" title="Moves remaining before the killer escapes">
+          <span class="watch-icon">⏱️</span>
+          <span>MOVES:</span>
+          <span id="moves-count" class="gauge-val">25</span>
+        </div>
+
+        <!-- Optional Hard Mode Timer -->
+        <div class="pocket-watch-gauge" style="display: none;" title="Investigation time remaining">
+          <span class="watch-icon">⏳</span>
+          <span id="timer-display" class="gauge-val">03:00</span>
+        </div>
+
+        <!-- Stack-Powered Undo Button -->
+        <button id="btn-undo" class="btn-icon-brass" title="Retrace previous steps using LIFO Stack">
+          <span>↺</span> Retrace (Undo)
+        </button>
+
+        <!-- BFS-Powered Hint Button -->
+        <button id="btn-hint" class="btn-icon-brass" title="Calculate shortest path to nearest clue using BFS">
+          <span>💡</span> Instinct (BFS)
+        </button>
+
+        <!-- Sound Synthesizer Toggle -->
+        <button id="btn-sound-toggle" class="btn-icon-brass">
+          🔊 Sound ON
+        </button>
+
+        <!-- Final Accusation Button -->
+        <button id="btn-open-accusation" class="btn-burgundy" style="padding: 6px 14px; font-size: 12.5px;">
+          ⚖️ Make Accusation
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Column Workspace Grid -->
+    <div class="game-workspace-grid">
+
+      <!-- COLUMN 1: BLUEPRINT MAP (GRAPH VISUALIZER) -->
+      <section class="manor-panel">
+        <div class="panel-header-deco">
+          <h3>🏛️ Manor Blueprint (Graph)</h3>
+          <span style="font-size: 11px; font-family: var(--font-typewriter); color: #d4af37;">Adjacency Layout</span>
+        </div>
+        <div class="blueprint-container">
+          <svg id="blueprint-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <!-- Dynamic SVG Nodes & Edges Rendered via script.js -->
+          </svg>
+          <div class="blueprint-footer-legend">
+            <div class="legend-item"><span class="legend-dot" style="background: var(--burgundy-accent); border: 1px solid #ffd700;"></span> Detective Position</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #2c2116; border: 1px dashed #ffd700;"></span> Accessible Door</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #15120f; border: 1px solid #665243;"></span> Locked Room</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #00f0ff;"></span> BFS Shortest Path</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: ROOM INVESTIGATION & INTERROGATION -->
+      <section class="manor-panel">
+        <div class="panel-header-deco">
+          <h3>🔍 Chamber Investigation</h3>
+          <span style="font-size: 11px; font-family: var(--font-typewriter); color: #d4af37;">On-Site Evidence</span>
+        </div>
+        <div class="investigation-container">
+          <!-- Room Lore -->
+          <div class="room-hero-card">
+            <span id="room-subtitle" class="era-subtitle">Entrance Vestibule</span>
+            <h2 id="room-title">The Grand Foyer</h2>
+            <p id="room-description" class="room-lore">Rain lashes against the leaded glass windows...</p>
+          </div>
+
+          <!-- Doorway Navigation Chips -->
+          <div class="doors-navigation-section">
+            <h4>🚪 CONNECTING DOORWAYS:</h4>
+            <div id="connected-doors-list" class="doors-chips-container">
+              <!-- Dynamically populated door buttons -->
+            </div>
+          </div>
+
+          <!-- Clue Discovery Card -->
+          <div id="room-clue-card" class="vintage-investigation-card" style="display: none;">
+            <!-- Dynamically populated clue info -->
+          </div>
+
+          <!-- Suspect Dialogue Card -->
+          <div id="room-suspect-card" class="vintage-investigation-card" style="display: none;">
+            <!-- Dynamically populated suspect dialogue -->
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: CASE FILE DOSSIER (HASH MAP & DSA INSPECTOR) -->
+      <section class="manor-panel">
+        <div class="panel-header-deco">
+          <h3>📂 Case Dossier</h3>
+          <div>
+            <span class="dsa-pill" style="font-size: 10px; background: rgba(255,255,255,0.1); color: #ffd700;">Clues: <span id="badge-clues-count">0 / 10</span></span>
+            <span class="dsa-pill" style="font-size: 10px; background: rgba(230,57,70,0.2); color: #ff8585;">Lies: <span id="badge-contradictions-count">0</span></span>
+          </div>
+        </div>
+
+        <!-- Dossier Tabs -->
+        <nav class="dossier-tab-bar">
+          <button class="dossier-tab-btn active-tab" data-tab="clues">📜 Evidence Locker</button>
+          <button class="dossier-tab-btn" data-tab="suspects">👥 Suspect Files</button>
+          <button class="dossier-tab-btn" data-tab="dsa">🔬 DSA Viva Hub</button>
+        </nav>
+
+        <!-- Tab 1: Evidence Locker -->
+        <div id="tab-clues" class="dossier-tab-content tab-active">
+          <div id="dossier-clues-list">
+            <!-- Dynamically rendered clues -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Suspect Profiles & Alibis -->
+        <div id="tab-suspects" class="dossier-tab-content">
+          <div id="dossier-suspects-list">
+            <!-- Dynamically rendered suspect profiles -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Live DSA Viva Inspector -->
+        <div id="tab-dsa" class="dossier-tab-content">
+          <div class="dsa-inspector-box">
+            <h5>1. GRAPH ADJACENCY LIST MAP&lt;Room, Set&gt;</h5>
+            <div id="dsa-adj-list"></div>
+          </div>
+
+          <div class="dsa-inspector-box" style="margin-top: 8px;">
+            <h5>2. MOVE HISTORY STACK (LIFO FRAME)</h5>
+            <div id="dsa-stack-view"></div>
+          </div>
+
+          <div class="dsa-inspector-box" style="margin-top: 8px;">
+            <h5>3. HASH MAP SUSPECT / CONTRADICTION ENGINE</h5>
+            <div id="dsa-hashmap-view"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       3. ACCUSATION DEDUCTION MODAL
+       ====================================================================== -->
+  <div id="accusation-modal" class="vintage-modal-backdrop">
+    <div class="vintage-modal-card">
+      <div class="modal-header-deco">
+        <span class="era-subtitle">Grand Jury Inquest</span>
+        <h2 class="art-deco-title">Convene The Court</h2>
+        <div class="deco-divider">
+          <div class="deco-divider-diamond"></div>
+        </div>
+      </div>
+
+      <p style="font-size: 13.5px; margin-bottom: 16px; text-align: justify;">
+        Present your formal deduction to Scotland Yard. An erroneous accusation will ruin an innocent life and allow the true killer to slip into the night.
+      </p>
+
+      <div class="accusation-form-group">
+        <label for="accuse-suspect-select">1. The Prime Culprit & Mastermind:</label>
+        <select id="accuse-suspect-select">
+          <!-- Populated via JS -->
+        </select>
+      </div>
+
+      <div class="accusation-form-group">
+        <label for="accuse-weapon-select">2. The True Murder Weapon:</label>
+        <select id="accuse-weapon-select">
+          <!-- Populated via JS -->
+        </select>
+      </div>
+
+      <div class="accusation-form-group">
+        <label for="accuse-proof-select">3. Irrefutable Alibi-Breaking Evidence:</label>
+        <select id="accuse-proof-select">
+          <!-- Populated via JS -->
+        </select>
+      </div>
+
+      <div class="modal-btn-row">
+        <button id="btn-close-accusation" class="btn-brass">Cancel</button>
+        <button id="btn-submit-accusation" class="btn-burgundy">Submit Verdict</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       4. MORNING TRIBUNE NEWSPAPER FINALE MODAL (GAME OVER / VICTORY)
+       ====================================================================== -->
+  <div id="game-over-modal" class="vintage-modal-backdrop">
+    <div class="vintage-modal-card" style="max-width: 680px;">
+      <div class="newspaper-headline-box">
+        <div id="game-over-stamp" class="newspaper-stamp stamp-victory">CASE CLOSED</div>
+        
+        <div class="newspaper-masthead">THE MORNING TRIBUNE</div>
+        <div class="newspaper-date-row">
+          <span>LONDON SPECIAL EDITION</span>
+          <span>NOVEMBER 15, 1924</span>
+          <span>PRICE: TWO PENCE</span>
+        </div>
+
+        <h2 id="game-over-headline" class="newspaper-main-title">KILLER BROUGHT TO JUSTICE!</h2>
+        
+        <div id="game-over-body" class="newspaper-body-text">
+          <!-- Populated via JS -->
+        </div>
+
+        <div id="game-over-stats" class="game-stats-container">
+          <!-- Stats badges -->
+        </div>
+
+        <div class="deco-divider" style="margin: 18px 0 14px;">
+          <div class="deco-divider-diamond"></div>
+        </div>
+
+        <button id="btn-restart-game" class="btn-burgundy">
+          🔄 Play Another Investigation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="story.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
